@@ -3,44 +3,50 @@
    Static semantic HTML5, CSS3 design tokens, zero external frameworks.
    ------------------------------------------------------------------ */
 :root{
-  --paper:      #FBFAF7;
+  /* High-contrast Light Mode (Secondary) */
+  --paper:      #F4F7FB;
   --panel:      #FFFFFF;
-  --inset:      #F2F1EC;
-  --rule:       #DDDCD3;
-  --rule-2:     #C9C8BD;
-  --ink:        #14181C;
-  --ink-2:      #454C53;
-  --ink-3:      #636970;   /* >4.8:1 contrast on --paper */
-  --accent:     #1B6B4A;
-  --accent-2:   #12503A;
-  --wash:       #EAF2ED;
-  --blue:       #24557E;
-  --amber:      #8A6415;
-  --amber-wash: #F5EEDC;
-  --red:        #A8352B;
-  --red-wash:   #F6E9E7;
+  --inset:      #EBF1F8;
+  --rule:       #D5DFEC;
+  --rule-2:     #B8C8DC;
+  --ink:        #0A192F;
+  --ink-2:      #334155;
+  --ink-3:      #475569;   /* >6.5:1 contrast on --paper */
+  --accent:     #0284C7;
+  --accent-2:   #0369A1;
+  --accent-ink: #FFFFFF;
+  --teal:       #0F766E;
+  --wash:       #E0F2FE;
+  --blue:       #1D4ED8;
+  --amber:      #92400E;
+  --amber-wash: #FEF3C7;
+  --red:        #B91C1C;
+  --red-wash:   #FEE2E2;
 
-  --page: min(1100px, 90vw);
+  --page: min(1140px, 90vw);
   --ease: cubic-bezier(.2,.7,.3,1);
 }
 
 [data-theme="dark"]{
-  --paper:      #14181C;
-  --panel:      #1B2026;
-  --inset:      #21272E;
-  --rule:       #2C333B;
-  --rule-2:     #3A424B;
-  --ink:        #E9EBEC;
-  --ink-2:      #B4BBC1;
-  --ink-3:      #8E959C;
-  --accent:     #55C596;
-  --accent-2:   #7BD8B1;
-  --wash:       #1C2B26;
-  --blue:       #79B4E4;
-  --amber:      #D8A64A;
-  --amber-wash: #2A2419;
-  --red:        #E1786C;
-  --red-wash:   #2C1E1D;
+  /* Primary Brand Theme — Midnight Navy & Restrained Cyan (aligned with LinkedIn 2027) */
+  --paper:      #050E1D;
+  --panel:      #0A1B33;
+  --inset:      #0F2442;
+  --rule:       #162F52;
+  --rule-2:     #22416C;
+  --ink:        #F1F5F9;
+  --ink-2:      #CBD5E1;
+  --ink-3:      #94A3B8;   /* >5.5:1 contrast on --panel */
+  --accent:     #38BDF8;
+  --accent-2:   #7DD3FC;
+  --accent-ink: #041020;
+  --teal:       #2DD4BF;
+  --wash:       rgba(56, 189, 248, 0.12);
+  --blue:       #60A5FA;
+  --amber:      #FBBF24;
+  --amber-wash: rgba(251, 191, 36, 0.12);
+  --red:        #F87171;
+  --red-wash:   rgba(248, 113, 113, 0.13);
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
@@ -165,7 +171,7 @@ table.res td, table.res th, .facts small, .rank em, .contrib__row em, .fig__labe
   display:inline-flex; align-items:center; gap:.32rem;
 }
 .top nav a.nav-cv:hover{
-  background:var(--accent); color:#FFFFFF; border-color:var(--accent);
+  background:var(--accent); color:var(--accent-ink); border-color:var(--accent);
 }
 .themebtn{
   background:var(--panel); border:1px solid var(--rule-2); border-radius:3px;
@@ -176,8 +182,58 @@ table.res td, table.res th, .facts small, .rank em, .contrib__row em, .fig__labe
 .themebtn:hover{ color:var(--accent); border-color:var(--accent); }
 
 /* --- Hero Section --------------------------------------------- */
+.intro-wrap{
+  position:relative;
+  border-bottom:1px solid var(--rule);
+  background:
+    radial-gradient(ellipse 60% 70% at 88% 20%, rgba(56,189,248,.12), transparent 65%),
+    radial-gradient(ellipse 45% 60% at 12% 90%, rgba(45,212,191,.07), transparent 60%),
+    radial-gradient(circle, rgba(56,189,248,.10) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 28px 28px;
+}
+[data-theme="light"] .intro-wrap{
+  background:
+    radial-gradient(ellipse 60% 70% at 88% 20%, rgba(2,132,199,.09), transparent 65%),
+    radial-gradient(circle, rgba(2,132,199,.07) 1px, transparent 1px);
+  background-size:100% 100%, 28px 28px;
+}
 .intro{
-  padding:clamp(2.8rem, 6vw, 4.8rem) 0 clamp(2.5rem, 5vw, 4.2rem);
+  padding:clamp(3.2rem, 6.5vw, 5.2rem) 0 clamp(2.8rem, 5.5vw, 4.4rem);
+}
+.impact-strip{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(168px, 1fr));
+  gap:1px;
+  background:var(--rule);
+  border:1px solid var(--rule-2);
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:clamp(2rem, 4vw, 3rem);
+}
+.impact-card{
+  background:var(--panel);
+  padding:1.1rem 1.15rem;
+}
+.impact-card b{
+  display:block;
+  font-size:clamp(1.25rem, 1.05rem + 0.5vw, 1.55rem);
+  font-weight:600;
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+  margin-bottom:.3rem;
+}
+.impact-card span{
+  display:block;
+  font-size:.82rem;
+  color:var(--ink-2);
+  line-height:1.38;
+}
+.pcard__badge-private{
+  font-family:'IBM Plex Mono',monospace; font-size:.7rem;
+  color:var(--amber); background:var(--amber-wash);
+  border:1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  padding:.12rem .46rem; border-radius:3px;
 }
 .intro__grid{
   display:grid; grid-template-columns:1.55fr 1fr;
@@ -208,18 +264,19 @@ table.res td, table.res th, .facts small, .rank em, .contrib__row em, .fig__labe
 }
 .btn:hover{ border-color:var(--accent); color:var(--accent); }
 .btn--primary{
-  background:var(--accent); border-color:var(--accent); color:#FFFFFF;
+  background:var(--accent); border-color:var(--accent); color:var(--accent-ink); font-weight:600;
 }
 .btn--primary:hover{
-  background:var(--accent-2); border-color:var(--accent-2); color:#FFFFFF;
+  background:var(--accent-2); border-color:var(--accent-2); color:var(--accent-ink);
 }
 
 .card-facts{
   border:1px solid var(--rule-2);
-  border-top:2px solid var(--ink);
+  border-top:3px solid var(--accent);
   background:var(--panel);
-  padding:1.25rem 1.35rem;
-  border-radius:0 0 3px 3px;
+  padding:1.35rem 1.45rem;
+  border-radius:0 0 6px 6px;
+  box-shadow:0 16px 40px -24px rgba(2,12,27,.65);
 }
 .card-facts__title{
   font-family:'IBM Plex Mono',monospace; font-size:.75rem;
@@ -761,7 +818,7 @@ table.res td:first-child{
   display:block; font-weight:400; font-size:.79rem;
   color:var(--ink-2); margin-top:.22rem;
 }
-.verdict.low{ border-color:var(--accent); background:var(--wash); color:var(--accent-2); }
+.verdict.low{ border-color:var(--accent); background:var(--wash); color:var(--accent); }
 .verdict.mid{ border-color:var(--amber); background:var(--amber-wash); color:var(--amber); }
 .verdict.high{ border-color:var(--red); background:var(--red-wash); color:var(--red); }
 
